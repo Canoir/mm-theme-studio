@@ -3,6 +3,7 @@ import { MOTION_MODES, XMAS_PREFS_STORAGE_KEY } from "./config.js";
 const DEFAULT_XMAS_PREFS = {
   snowMode: "gentle", // "gentle" | "blizzard" | "paused"
   garlandMode: "twinkle", // "twinkle" | "steady" | "off"
+  snowCapsOn: true,
   hearthOn: false,
 };
 
@@ -16,6 +17,7 @@ function loadXmasPrefs() {
         parsed?.snowMode === "blizzard" || parsed?.snowMode === "paused" ? parsed.snowMode : "gentle",
       garlandMode:
         parsed?.garlandMode === "steady" || parsed?.garlandMode === "off" ? parsed.garlandMode : "twinkle",
+      snowCapsOn: parsed?.snowCapsOn !== false,
       hearthOn: parsed?.hearthOn === true,
     };
   } catch {
@@ -91,16 +93,16 @@ function playGlyphSvg() {
 function buildGarlandMarkup() {
   // Repeating inline SVG evergreen pine sprigs, holly berries, and warm fairy bulbs.
   const tile = `
-    <svg class="mmts-garland-tile" viewBox="0 0 180 22" width="180" height="22" aria-hidden="true">
-      <path d="M0 4 Q 45 14 90 4 T 180 4" fill="none" stroke="#184737" stroke-width="4" stroke-linecap="round"/>
-      <path d="M10 6 l-5 8 M18 7 l-3 9 M28 8 l-2 9 M38 9 l2 9 M48 9 l5 8 M60 8 l6 7 M76 6 l4 8 M102 6 l-4 8 M116 8 l-5 9 M128 9 l-2 9 M140 9 l3 9 M152 8 l5 8 M166 6 l5 7" stroke="#24634C" stroke-width="2" stroke-linecap="round"/>
-      <circle class="mmts-garland-berry" cx="46" cy="9" r="2.2" fill="#C42B40"/>
-      <circle class="mmts-garland-berry" cx="50" cy="11" r="1.8" fill="#A92237"/>
-      <circle class="mmts-garland-berry" cx="136" cy="9" r="2.2" fill="#C42B40"/>
-      <circle class="mmts-garland-bulb mmts-garland-bulb--a" cx="24" cy="12" r="2.6" fill="#F8D27A"/>
-      <circle class="mmts-garland-bulb mmts-garland-bulb--b" cx="72" cy="11" r="2.4" fill="#F29E4C"/>
-      <circle class="mmts-garland-bulb mmts-garland-bulb--c" cx="114" cy="12" r="2.6" fill="#F8D27A"/>
-      <circle class="mmts-garland-bulb mmts-garland-bulb--d" cx="160" cy="11" r="2.4" fill="#FFE6A7"/>
+    <svg class="mmts-garland-tile" viewBox="0 0 180 13" width="180" height="13" aria-hidden="true">
+      <path d="M0 2 Q 45 9 90 2 T 180 2" fill="none" stroke="#184737" stroke-width="3" stroke-linecap="round"/>
+      <path d="M10 3 l-4 5 M20 4 l-3 6 M32 5 l-2 5 M44 5 l2 5 M56 4 l4 5 M70 3 l4 4 M102 3 l-4 5 M116 4 l-4 5 M130 5 l-2 5 M144 5 l2 5 M158 4 l4 5 M170 3 l4 4" stroke="#24634C" stroke-width="1.6" stroke-linecap="round"/>
+      <circle class="mmts-garland-berry" cx="48" cy="5.5" r="1.7" fill="#C42B40"/>
+      <circle class="mmts-garland-berry" cx="52" cy="7" r="1.4" fill="#A92237"/>
+      <circle class="mmts-garland-berry" cx="136" cy="5.5" r="1.7" fill="#C42B40"/>
+      <circle class="mmts-garland-bulb mmts-garland-bulb--a" cx="24" cy="8" r="2.0" fill="#F8D27A"/>
+      <circle class="mmts-garland-bulb mmts-garland-bulb--b" cx="72" cy="7" r="1.9" fill="#F29E4C"/>
+      <circle class="mmts-garland-bulb mmts-garland-bulb--c" cx="114" cy="8" r="2.0" fill="#F8D27A"/>
+      <circle class="mmts-garland-bulb mmts-garland-bulb--d" cx="160" cy="7" r="1.9" fill="#FFE6A7"/>
     </svg>
   `;
   return tile.repeat(24);
@@ -216,6 +218,12 @@ export class ChristmasWidget {
       document.documentElement.setAttribute("data-mm-theme-hearth", "on");
     } else {
       document.documentElement.removeAttribute("data-mm-theme-hearth");
+    }
+
+    if (this.prefs.snowCapsOn) {
+      document.documentElement.setAttribute("data-mm-theme-snowcaps", "on");
+    } else {
+      document.documentElement.removeAttribute("data-mm-theme-snowcaps");
     }
 
     if (this.garlandEl) {
@@ -542,6 +550,13 @@ export class ChristmasWidget {
         </div>
 
         <div class="mmts-switch-row">
+          <span class="mmts-field-label" id="mmts-snowcaps-lbl">Message Snow Frost</span>
+          <button type="button" role="switch" id="mmts-snowcaps-toggle" class="mmts-switch${this.prefs.snowCapsOn ? " is-on" : ""}" aria-labelledby="mmts-snowcaps-lbl" aria-checked="${this.prefs.snowCapsOn ? "true" : "false"}">
+            <span class="mmts-switch-knob"></span>
+          </button>
+        </div>
+
+        <div class="mmts-switch-row">
           <span class="mmts-field-label" id="mmts-hearth-lbl">Hearth Composer Rim</span>
           <button type="button" role="switch" id="mmts-hearth-toggle" class="mmts-switch${this.prefs.hearthOn ? " is-on" : ""}" aria-labelledby="mmts-hearth-lbl" aria-checked="${this.prefs.hearthOn ? "true" : "false"}">
             <span class="mmts-switch-knob"></span>
@@ -577,6 +592,12 @@ export class ChristmasWidget {
         this.renderDrawer();
       });
     });
+    this.drawerEl.querySelector("#mmts-snowcaps-toggle")?.addEventListener("click", () => {
+      this.prefs.snowCapsOn = !this.prefs.snowCapsOn;
+      saveXmasPrefs(this.prefs);
+      this.applyDomAttrs();
+      this.renderDrawer();
+    });
     this.drawerEl.querySelector("#mmts-hearth-toggle")?.addEventListener("click", () => {
       this.prefs.hearthOn = !this.prefs.hearthOn;
       saveXmasPrefs(this.prefs);
@@ -600,6 +621,7 @@ export class ChristmasWidget {
     document.removeEventListener("visibilitychange", this.onVisibilityBound);
     document.removeEventListener("keydown", this.onKeyDownBound);
     document.documentElement.removeAttribute("data-mm-theme-hearth");
+    document.documentElement.removeAttribute("data-mm-theme-snowcaps");
 
     this.garlandEl?.remove();
     this.canvasEl?.remove();

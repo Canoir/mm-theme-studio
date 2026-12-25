@@ -8,6 +8,7 @@ const THEME_ATTRS = [
   "data-mm-theme-polarity",
   "data-mm-theme-motion",
   "data-mm-theme-hearth",
+  "data-mm-theme-snowcaps",
 ];
 
 export class ThemeEngine {

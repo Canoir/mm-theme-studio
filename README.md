@@ -17,21 +17,33 @@ Switching back from any custom theme to `default` cleanly tears down every style
 ## Available Themes (Settings -> Custom Themes)
 
 1. `default`: Standard Mattermost, untouched.
-2. `chess-dark`: Grandmaster Obsidian (ebony canvas, walnut sidebar, baize green self bubbles, burnished brass accents).
-3. `chess-light`: Ivory Tournament Salon (sunlit ivory parchment, espresso walnut sidebar, sage baize self bubbles, tournament emerald and walnut-gold accents).
-4. `christmas-dark`: Midnight Pine & Hearth (winter-night slate, evergreen sidebar, pine self bubbles, candlelight gold and cranberry accents).
-5. `christmas-light`: Frosted Chalet Morning (snow-linen canvas, alpine spruce sidebar, frosted-pine self bubbles, holly cranberry and hearth gold accents).
+2. `chess-dark`: Grandmaster Obsidian (ebony canvas, inlaid chessboard weave, Staunton King corner crest, walnut sidebar with brass inlay, baize green self bubbles, brass checkered header inlay).
+3. `chess-light`: Ivory Tournament Salon (sunlit ivory parchment, inlaid chessboard weave, espresso walnut sidebar, sage baize self bubbles, tournament emerald and walnut-gold accents).
+4. `christmas-dark`: Midnight Pine & Hearth (winter-night slate, evergreen sidebar, pine self bubbles, candlelight gold and cranberry accents, snow-frosted message caps and corner filigree).
+5. `christmas-light`: Frosted Chalet Morning (snow-linen canvas, alpine spruce sidebar, frosted-pine self bubbles, holly cranberry and hearth gold accents, alpine snow-frosted message caps).
 
-Each theme includes a themed extra feature:
+Each theme includes a themed extra studio:
 
-- **Chess:** Compact DGT Clock dock opening a **Tactics & Focus Clock Drawer** with 12 mathematically verified Mate-in-1 puzzles (hints, progress saved in `localStorage`) and a drift-free focus countdown timer (`3m`, `5m`, `15m`, `25m`).
-- **Christmas:** GPU-composited `<canvas>` snowfall with a dedicated 1-click Pause/Resume button (WCAG 2.2.2), repeating inline SVG pine and holly header garland (twinkle/steady/off), live countdown to Christmas and New Year, snow intensity selector, Snow Flurry burst, and Hearth Composer Rim switch.
+- **Chess (Grandmaster Studio):**
+  - **Play vs Bot:** Full legal 8x8 chess game (castling, en passant, promotion, stalemate, insufficient material, 50-move, 3-fold repetition draws, Undo, Flip, captured pieces and material diff, persisted W/D/L record) against a local alpha-beta AI (`Casual`, `Club`, `Strong`).
+  - **Tactics (50 Verified Puzzles):** 50 mathematically verified strictly unique Mate-in-1 positions (White and Black), legal-move target dots, Hint, `All` / `Unsolved` filter, `Shuffle`, active streak counter, and persisted progress in `localStorage`.
+  - **Vision Drill:** 30-second speed coordinate trainer with hit/miss feedback, toggleable board rank/file labels, perspective flip, accuracy %, and persisted personal best.
+  - **Clock:** Both a drift-free solo **Focus Timer** (`3m`, `5m`, `15m`, `25m`) and a **2P Blitz Clock** (`3+2`, `5+0`, `5+3`, `10+0` with increment on tap), mirrored to the corner DGT dock.
+- **Christmas (Winter Hearth Studio):**
+  - Pure-CSS zero-layout-shift snow-cap top rims and corner snowflake/star filigree on message bubbles (with a `Message Snow Frost` switch).
+  - GPU-composited `<canvas>` snowfall with a dedicated 1-click Pause/Resume button (WCAG 2.2.2), repeating inline SVG pine and holly header garland (twinkle/steady/off), live countdown to Christmas and New Year, snow intensity selector, Snow Flurry burst, and Hearth Composer Rim switch.
+
+## v1.1.0 Platform Fixes
+
+- **Drafts & sidebar badges:** Overrides Mattermost 12.1.1 `#unreadMentions:not(.urgent) { padding-inline: 0 }` so multi-digit icon+count Drafts badges (e.g. `15`) never clip against pill edges.
+- **Single-frame composer:** Styles only `.AdvancedTextEditor__body` with a single outer frame and `:focus-within` ring, eliminating double nested borders and redundant inner textarea outlines.
+- **Far-right plugin App Bar:** Themes `.app-bar`, dividers, active indicators, and marketplace button consistently across all 4 custom presets.
 
 ## Coexistence & Safety
 
-- Overrides both `body.mm-chat-ui--light-theme` and `body.mm-chat-ui--dark-theme` (`ir.quera.mattermost-chat-ui`) and sets an explicit opaque `#app-content` background so the 5-second polarity poller converges cleanly without flicker.
-- Scopes post-bubble styling with `:not([data-abg-fx="1"])` to leave `com.vahedi.agent-fx` elemental cards intact and harmonizes `.abg-composer-bar`.
-- Keeps `VazirmatnNL` first in font stacks and preserves `unicode-bidi: plaintext` (`ir.quera.mattermost-rtl`).
+- Overrides both `body.mm-chat-ui--light-theme` and `body.mm-chat-ui--dark-theme` and sets an explicit opaque `#app-content` background so polarity polling converges cleanly without flicker.
+- Scopes post-bubble styling with `:not(.post--system):not([data-abg-fx="1"])` to leave external FX cards intact and harmonizes `.abg-composer-bar:not([data-abg-collapsed="1"])`.
+- Keeps `VazirmatnNL` first in font stacks and preserves `unicode-bidi: plaintext`.
 - Never mutates `classList` on React-owned Mattermost elements.
 
 ## Build, Test, and Deploy
@@ -47,10 +59,11 @@ python3 scripts/upload_plugin.py
 
 ## Architecture
 
-- `src/config.js`: Declarative `THEME_REGISTRY` (add a new theme by adding one CSS file and one registry entry).
+- `src/config.js`: Declarative `THEME_REGISTRY` and storage keys.
 - `src/resolver.js`: Pure Redux preference and `prefers-reduced-motion` resolver.
-- `src/chess-puzzles.js`: 12 verified Mate-in-1 positions, move geometry validator, checkmate verifier, and Staunton SVG piece renderer.
-- `src/chess-widget.js`: DGT clock dock, Tactics board, and Focus Clock drawer.
-- `src/christmas-widget.js`: GPU `<canvas>` snowfall, SVG header garland, countdown helper, and Winter Studio popover.
+- `src/chess-puzzles.js`: 50 verified unique Mate-in-1 positions, move/checkmate validator, legal target helper, and Staunton SVG renderer.
+- `src/chess-engine.js`: Standard chess rules engine (castling, en passant, promotion, draws, undo, SAN) and 3-level alpha-beta bot.
+- `src/chess-widget.js`: Corner DGT clock dock and 4-tab Grandmaster Studio (`Play`, `Tactics`, `Vision`, `Clock`).
+- `src/christmas-widget.js`: GPU `<canvas>` snowfall, SVG header garland, snow-cap toggle, countdown helper, and Winter Hearth Studio popover.
 - `src/theme-engine.js`: Lazy `<style>` mount/unmount and widget lifecycle manager.
 - `src/index.js`: Mattermost plugin entry, `registry.registerUserSettings`, O(1) Redux subscription, and `window.__mmThemeStudioPreview(preset, motion)`.

@@ -71,6 +71,11 @@ html[data-mm-theme="christmas-dark"] {
   --mmts-error: #f07d8c;
 
   --mmts-focus-ring: #f0c36a;
+  --mmts-focus-ring-rgb: 240, 195, 106;
+  --mmts-urgent-bg: #b42336;
+  --mmts-xmas-snowcap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 8'%3E%3Cpath d='M0 3 Q8 0 18 3 T36 2.5 T56 3.5 T76 2 T96 3 L96 0 L0 0 Z' fill='%23f0f9ff' fill-opacity='0.82'/%3E%3Cpath d='M0 3 Q8 0 18 3 T36 2.5 T56 3.5 T76 2 T96 3' fill='none' stroke='%23bae6fd' stroke-opacity='0.45' stroke-width='0.9'/%3E%3C/svg%3E");
+  --mmts-xmas-flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23e6f4fa' stroke-opacity='0.13' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/%3E%3C/g%3E%3C/svg%3E");
+  --mmts-xmas-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23e2b252' stroke-opacity='0.18' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2.5v19M2.5 12h19M6 6l12 12M18 6L6 18'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='%23e2b252' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
   --mmts-input-border: #5f7a77;
   --mmts-border-soft: rgba(238, 243, 240, 0.12);
   --mmts-border-strong: rgba(226, 178, 82, 0.34);
@@ -166,6 +171,11 @@ html[data-mm-theme="christmas-light"] {
   --mmts-error: #a61f34;
 
   --mmts-focus-ring: #175c46;
+  --mmts-focus-ring-rgb: 23, 92, 70;
+  --mmts-urgent-bg: #a92237;
+  --mmts-xmas-snowcap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 8'%3E%3Cpath d='M0 3.5 Q9 0 19 3.5 T38 2.8 T58 4 T78 2.4 T96 3.5 L96 0 L0 0 Z' fill='%23ffffff' fill-opacity='0.96'/%3E%3Cpath d='M0 3.5 Q9 0 19 3.5 T38 2.8 T58 4 T78 2.4 T96 3.5' fill='none' stroke='%235c98b0' stroke-opacity='0.48' stroke-width='1'/%3E%3C/svg%3E");
+  --mmts-xmas-flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%232a6e80' stroke-opacity='0.18' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/%3E%3C/g%3E%3C/svg%3E");
+  --mmts-xmas-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23a9741a' stroke-opacity='0.22' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2.5v19M2.5 12h19M6 6l12 12M18 6L6 18'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='%23a9741a' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
   --mmts-input-border: #647b73;
   --mmts-border-soft: rgba(22, 56, 44, 0.16);
   --mmts-border-strong: rgba(22, 56, 44, 0.28);
@@ -191,9 +201,72 @@ html[data-mm-theme="christmas-light"] {
 }
 
 /* Optional Hearth Composer Rim controlled from Winter Studio popover */
-html[data-mm-theme-family="christmas"][data-mm-theme-hearth="on"] .AdvancedTextEditor {
-  border-top: 2px solid #e2b252 !important;
-  box-shadow: 0 -4px 18px rgba(226, 178, 82, 0.22);
+html[data-mm-theme-family="christmas"][data-mm-theme-hearth="on"] .AdvancedTextEditor__body {
+  border-top: 2.5px solid #e2b252 !important;
+  box-shadow: 0 -4px 16px rgba(226, 178, 82, 0.22) !important;
+}
+
+/* Subtle ambient frost corners on center channel */
+html[data-mm-theme-family="christmas"] #channel_view,
+html[data-mm-theme-family="christmas"] .channel-view {
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(186, 230, 253, 0.06), transparent 45%),
+    radial-gradient(ellipse at 100% 100%, rgba(226, 178, 82, 0.05), transparent 45%);
+  background-repeat: no-repeat;
+}
+
+/* Zero-layout-shift snow-cap & frost filigree on message bubbles (never touches [data-abg-fx="1"]) */
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body .post:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body.mm-chat-ui--light-theme .post:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body.mm-chat-ui--dark-theme .post:not(.post--system):not([data-abg-fx="1"]) .post__body {
+  position: relative;
+  background-image: var(--mmts-xmas-flake) !important;
+  background-position: right 8px bottom 6px !important;
+  background-size: 24px 24px !important;
+  background-repeat: no-repeat !important;
+}
+
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body.mm-chat-ui--light-theme .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body.mm-chat-ui--dark-theme .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body {
+  background-image: var(--mmts-xmas-star) !important;
+  box-shadow: inset 0 2px 0 rgba(226, 178, 82, 0.34);
+}
+
+html[data-mm-theme="christmas-light"][data-mm-theme-snowcaps="on"] body .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme="christmas-light"][data-mm-theme-snowcaps="on"] body.mm-chat-ui--light-theme .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body {
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.88);
+}
+
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body .post:not(.post--system):not([data-abg-fx="1"]) .post__body::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  inset-inline: 10px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 1;
+  background-image: var(--mmts-xmas-snowcap);
+  background-repeat: repeat-x;
+  background-size: 96px 8px;
+  opacity: 0.9;
+  transition: opacity 180ms ease;
+}
+
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body .post:not(.post--system):not([data-abg-fx="1"]):hover .post__body {
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), 0 4px 14px rgba(10, 28, 32, 0.16);
+}
+
+html[data-mm-theme-family="christmas"][data-mm-theme-snowcaps="on"] body .post:not(.post--system):not([data-abg-fx="1"]):hover .post__body::before {
+  opacity: 1;
+}
+
+html[data-mm-theme-family="christmas"][data-mm-theme-motion="static"] body .post:not(.post--system):not([data-abg-fx="1"]) .post__body::before {
+  transition: none !important;
+}
+
+html[data-mm-theme-family="christmas"] .date-separator .separator__text {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 /* Subtle pine-frost surface tint on header */
@@ -215,7 +288,7 @@ html[data-mm-theme-family="christmas"] .channel-header::after {
   top: 0;
   left: 0;
   right: 0;
-  height: 22px;
+  height: 13px;
   display: flex;
   flex-wrap: nowrap;
   overflow: hidden;
@@ -229,7 +302,7 @@ html[data-mm-theme-family="christmas"] .channel-header::after {
 
 .mmts-garland-tile {
   flex: 0 0 180px;
-  height: 22px;
+  height: 13px;
 }
 
 /* Glow strictly capped to header fairy lights (purpose: festive garland motif) */

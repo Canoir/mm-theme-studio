@@ -5,6 +5,8 @@ export const MOTION_PREF_NAME = "ambient_motion";
 
 export const STYLE_ELEMENT_ID = "mm-theme-studio-styles";
 export const CHESS_SOLVED_STORAGE_KEY = "mmts_chess_solved_v1";
+export const CHESS_STATS_STORAGE_KEY = "mmts_chess_stats_v1";
+export const CHESS_VISION_BEST_STORAGE_KEY = "mmts_chess_vision_best_v1";
 export const XMAS_PREFS_STORAGE_KEY = "mmts_xmas_prefs_v1";
 
 export const THEME_PRESETS = {
@@ -28,7 +30,7 @@ export const THEME_REGISTRY = {
     label: "Chess: Grandmaster Obsidian (Dark)",
     shortLabel: "Chess Dark",
     description:
-      "Ebony canvas, walnut sidebar, baize green self messages, brass accents, plus DGT Clock and 12 Mate-in-1 tactics.",
+      "Ebony canvas, walnut sidebar, baize green self messages, brass accents, plus Play vs Bot, 50 Mate-in-1 tactics, Vision Drill, and Focus/Blitz Clock.",
     appContentBg: "#121316",
     palette: {
       canvas: "#121316",
@@ -47,6 +49,7 @@ export const THEME_REGISTRY = {
       buttonText: "#16120B",
       unreadBg: "#E0B35A",
       unreadText: "#16120B",
+      urgentBg: "#B42336",
       focusRing: "#E5B963",
       inputBorder: "#7A7060",
     },
@@ -58,7 +61,7 @@ export const THEME_REGISTRY = {
     label: "Chess: Ivory Tournament Salon (Light)",
     shortLabel: "Chess Light",
     description:
-      "Warm ivory parchment, espresso walnut sidebar, sage baize self messages, emerald and brass accents, plus DGT Clock and tactics.",
+      "Warm ivory parchment, espresso walnut sidebar, sage baize self messages, emerald and brass accents, plus Play vs Bot, 50 Mate-in-1 tactics, Vision Drill, and Focus/Blitz Clock.",
     appContentBg: "#F7F2E7",
     palette: {
       canvas: "#F7F2E7",
@@ -77,6 +80,7 @@ export const THEME_REGISTRY = {
       buttonText: "#FBF8F1",
       unreadBg: "#D9A94E",
       unreadText: "#1A140B",
+      urgentBg: "#A92237",
       focusRing: "#1F5A42",
       inputBorder: "#786B59",
     },
@@ -88,7 +92,7 @@ export const THEME_REGISTRY = {
     label: "Christmas: Midnight Pine & Hearth (Dark)",
     shortLabel: "Christmas Dark",
     description:
-      "Winter-night slate, evergreen sidebar, pine self messages, candlelight gold and cranberry accents, plus snowfall, pine garland, and countdown.",
+      "Winter-night slate, evergreen sidebar, pine self messages, candlelight gold and cranberry accents, plus snow-frosted messages, snowfall, pine garland, and countdown.",
     appContentBg: "#0F181A",
     palette: {
       canvas: "#0F181A",
@@ -107,6 +111,7 @@ export const THEME_REGISTRY = {
       buttonText: "#181209",
       unreadBg: "#B8293D",
       unreadText: "#FFFFFF",
+      urgentBg: "#B42336",
       focusRing: "#F0C36A",
       inputBorder: "#5F7A77",
     },
@@ -118,7 +123,7 @@ export const THEME_REGISTRY = {
     label: "Christmas: Frosted Chalet Morning (Light)",
     shortLabel: "Christmas Light",
     description:
-      "Snow-linen canvas, alpine spruce sidebar, frosted-pine self messages, cranberry and hearth gold accents, plus snowfall, garland, and countdown.",
+      "Snow-linen canvas, alpine spruce sidebar, frosted-pine self messages, cranberry and hearth gold accents, plus snow-frosted messages, snowfall, garland, and countdown.",
     appContentBg: "#F5F8F6",
     palette: {
       canvas: "#F5F8F6",
@@ -137,6 +142,7 @@ export const THEME_REGISTRY = {
       buttonText: "#FFFFFF",
       unreadBg: "#E2B252",
       unreadText: "#1C1407",
+      urgentBg: "#A92237",
       focusRing: "#175C46",
       inputBorder: "#647B73",
     },

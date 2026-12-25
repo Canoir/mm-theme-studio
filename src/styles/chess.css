@@ -71,6 +71,12 @@ html[data-mm-theme="chess-dark"] {
   --mmts-error: #eb7a75;
 
   --mmts-focus-ring: #e5b963;
+  --mmts-focus-ring-rgb: 229, 185, 99;
+  --mmts-urgent-bg: #b42336;
+  --mmts-chess-tile: rgba(217, 169, 78, 0.072);
+  --mmts-chess-grain: rgba(217, 169, 78, 0.02);
+  --mmts-chess-vignette: rgba(217, 169, 78, 0.075);
+  --mmts-chess-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d9a94e' stroke-opacity='0.14' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M60 12v14M53 19h14'/%3E%3Cpath d='M48 39c0-9 6-14 12-14s12 5 12 14c0 8-5 11-5 18H53c0-7-5-10-5-18z'/%3E%3Cpath d='M42 57h36l-4 32H46zM36 89h48v9H36zM32 98h56v8H32z'/%3E%3Ccircle cx='60' cy='60' r='55' stroke-opacity='0.09' stroke-dasharray='4 5'/%3E%3C/g%3E%3C/svg%3E");
   --mmts-input-border: #7a7060;
   --mmts-border-soft: rgba(237, 230, 216, 0.12);
   --mmts-border-strong: rgba(217, 169, 78, 0.34);
@@ -171,6 +177,12 @@ html[data-mm-theme="chess-light"] {
   --mmts-error: #a11e2b;
 
   --mmts-focus-ring: #1f5a42;
+  --mmts-focus-ring-rgb: 31, 90, 66;
+  --mmts-urgent-bg: #a92237;
+  --mmts-chess-tile: rgba(122, 86, 48, 0.056);
+  --mmts-chess-grain: rgba(92, 68, 42, 0.015);
+  --mmts-chess-vignette: rgba(31, 90, 66, 0.035);
+  --mmts-chess-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%235a3d20' stroke-opacity='0.07' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M60 12v14M53 19h14'/%3E%3Cpath d='M48 39c0-9 6-14 12-14s12 5 12 14c0 8-5 11-5 18H53c0-7-5-10-5-18z'/%3E%3Cpath d='M42 57h36l-4 32H46zM36 89h48v9H36zM32 98h56v8H32z'/%3E%3Ccircle cx='60' cy='60' r='55' stroke-opacity='0.055' stroke-dasharray='4 5'/%3E%3C/g%3E%3C/svg%3E");
   --mmts-input-border: #786b59;
   --mmts-border-soft: rgba(92, 74, 52, 0.18);
   --mmts-border-strong: rgba(92, 74, 52, 0.34);
@@ -200,41 +212,98 @@ html[data-mm-theme="chess-light"] {
   --mmts-dock-icon: #e5b963;
 }
 
-/* Chess architectural identity motif: subtle low-opacity brass-and-wood corner relief & rank hairline */
+/* Chess architectural identity motif: inlaid board pattern, Staunton crest, and brass checkered rail */
 html[data-mm-theme-family="chess"] #channel-header::after,
 html[data-mm-theme-family="chess"] .channel-header::after {
   content: "";
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 2px;
+  height: 3px;
   pointer-events: none;
   background: repeating-linear-gradient(
     90deg,
-    var(--mmts-accent) 0 18px,
-    transparent 18px 36px
+    var(--mmts-accent) 0 14px,
+    transparent 14px 28px
   );
-  opacity: 0.42;
+  opacity: 0.5;
 }
 
 html[data-mm-theme-family="chess"] #channel_view,
 html[data-mm-theme-family="chess"] .channel-view {
   background-image:
-    linear-gradient(45deg, rgba(217, 169, 78, 0.022) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(217, 169, 78, 0.022) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(217, 169, 78, 0.022) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(217, 169, 78, 0.022) 75%);
-  background-size: 64px 64px;
-  background-position: 0 0, 0 32px, 32px -32px, -32px 0;
+    var(--mmts-chess-crest),
+    radial-gradient(ellipse at 50% 0%, var(--mmts-chess-vignette), transparent 62%),
+    linear-gradient(45deg, var(--mmts-chess-tile) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--mmts-chess-tile) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--mmts-chess-tile) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--mmts-chess-tile) 75%),
+    repeating-linear-gradient(135deg, var(--mmts-chess-grain) 0 2px, transparent 2px 14px);
+  background-size: 168px 168px, 100% 340px, 56px 56px, 56px 56px, 56px 56px, 56px 56px, auto;
+  background-position: right 28px bottom 92px, top center, 0 0, 0 28px, 28px -28px, -28px 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat, repeat;
+}
+
+html[data-mm-theme-family="chess"] #sidebar-right,
+html[data-mm-theme-family="chess"] .sidebar--right {
+  background-image:
+    linear-gradient(45deg, var(--mmts-chess-tile) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--mmts-chess-tile) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--mmts-chess-tile) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--mmts-chess-tile) 75%);
+  background-size: 44px 44px;
+  background-position: 0 0, 0 22px, 22px -22px, -22px 0;
+}
+
+html[data-mm-theme-family="chess"] #SidebarContainer {
+  background-image:
+    linear-gradient(180deg, rgba(217, 169, 78, 0.045), transparent 220px),
+    repeating-linear-gradient(90deg, rgba(217, 169, 78, 0.018) 0 2px, transparent 2px 18px) !important;
+}
+
+html[data-mm-theme-family="chess"] #SidebarContainer .SidebarHeader,
+html[data-mm-theme-family="chess"] #SidebarContainer .team__header {
+  position: relative;
+}
+
+html[data-mm-theme-family="chess"] #SidebarContainer .SidebarHeader::after,
+html[data-mm-theme-family="chess"] #SidebarContainer .team__header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(217, 169, 78, 0.5) 0 10px,
+    rgba(217, 169, 78, 0.08) 10px 20px
+  );
+}
+
+html[data-mm-theme-family="chess"] body .post:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme-family="chess"] body.mm-chat-ui--light-theme .post:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme-family="chess"] body.mm-chat-ui--dark-theme .post:not(.post--system):not([data-abg-fx="1"]) .post__body {
+  border-inline-start: 2.5px solid var(--mmts-border-strong) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+html[data-mm-theme-family="chess"] body .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme-family="chess"] body.mm-chat-ui--light-theme .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme-family="chess"] body.mm-chat-ui--dark-theme .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body {
+  border-inline-start: 2.5px solid var(--mmts-accent) !important;
+  box-shadow: inset 0 1px 0 rgba(217, 169, 78, 0.18), 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
 html[data-mm-theme-family="chess"] .date-separator .separator__text {
+  border-radius: 6px;
+  border: 1px solid var(--mmts-border-strong) !important;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
 
-html[data-mm-theme-family="chess"] .AdvancedTextEditor {
-  border-top: 2px solid var(--mmts-accent) !important;
+html[data-mm-theme-family="chess"] .AdvancedTextEditor__body {
+  border-top: 2.5px solid var(--mmts-accent) !important;
 }
 
 /* Gentle brass shimmer on header hairline only when full motion is active */

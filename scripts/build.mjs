@@ -30,6 +30,7 @@ const orderedModules = [
   "config.js",
   "resolver.js",
   "chess-puzzles.js",
+  "chess-engine.js",
   "chess-widget.js",
   "christmas-widget.js",
   "theme-engine.js",
