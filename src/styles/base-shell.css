@@ -1,0 +1,505 @@
+/* com.vahedi.theme-studio: Shared full-shell Mattermost 12.1.1 mappings.
+   Every rule is strictly gated under html[data-mm-theme] so default stays untouched. */
+
+html[data-mm-theme],
+html[data-mm-theme] body {
+  --center-channel-bg: var(--mmts-canvas) !important;
+  --center-channel-bg-rgb: var(--mmts-canvas-rgb) !important;
+  --center-channel-color: var(--mmts-text) !important;
+  --center-channel-color-rgb: var(--mmts-text-rgb) !important;
+  --center-channel-color-04: rgba(var(--mmts-text-rgb), 0.04) !important;
+  --center-channel-color-08: rgba(var(--mmts-text-rgb), 0.08) !important;
+  --center-channel-color-16: rgba(var(--mmts-text-rgb), 0.16) !important;
+  --center-channel-color-24: rgba(var(--mmts-text-rgb), 0.24) !important;
+  --center-channel-color-32: rgba(var(--mmts-text-rgb), 0.32) !important;
+  --center-channel-color-40: rgba(var(--mmts-text-rgb), 0.4) !important;
+  --center-channel-color-56: rgba(var(--mmts-text-rgb), 0.56) !important;
+  --center-channel-color-64: rgba(var(--mmts-text-rgb), 0.64) !important;
+  --center-channel-color-72: rgba(var(--mmts-text-rgb), 0.72) !important;
+  --center-channel-color-75: rgba(var(--mmts-text-rgb), 0.75) !important;
+  --center-channel-text: var(--mmts-text) !important;
+  --center-channel-text-rgb: var(--mmts-text-rgb) !important;
+
+  --sidebar-bg: var(--mmts-sidebar) !important;
+  --sidebar-bg-rgb: var(--mmts-sidebar-rgb) !important;
+  --sidebar-header-bg: var(--mmts-sidebar-header) !important;
+  --sidebar-header-bg-rgb: var(--mmts-sidebar-header-rgb) !important;
+  --sidebar-header-text-color: var(--mmts-sidebar-text) !important;
+  --sidebar-header-text-color-rgb: var(--mmts-sidebar-text-rgb) !important;
+  --sidebar-team-background: var(--mmts-team-bg) !important;
+  --sidebar-team-background-rgb: var(--mmts-team-bg-rgb) !important;
+  --sidebar-teambar-bg: var(--mmts-team-bg) !important;
+  --sidebar-teambar-bg-rgb: var(--mmts-team-bg-rgb) !important;
+  --sidebar-text: var(--mmts-sidebar-text) !important;
+  --sidebar-text-rgb: var(--mmts-sidebar-text-rgb) !important;
+  --sidebar-text-08: rgba(var(--mmts-sidebar-text-rgb), 0.08) !important;
+  --sidebar-text-active-border: var(--mmts-sidebar-active-border) !important;
+  --sidebar-text-active-border-rgb: var(--mmts-sidebar-active-border-rgb) !important;
+  --sidebar-text-active-color: var(--mmts-sidebar-active-text) !important;
+  --sidebar-text-active-color-rgb: var(--mmts-sidebar-active-text-rgb) !important;
+  --sidebar-text-hover-bg: var(--mmts-sidebar-hover) !important;
+  --sidebar-text-hover-bg-rgb: var(--mmts-sidebar-hover-rgb) !important;
+  --sidebar-unread-text: var(--mmts-sidebar-unread) !important;
+  --sidebar-unread-text-rgb: var(--mmts-sidebar-unread-rgb) !important;
+
+  --global-header-background: var(--mmts-header-bg) !important;
+  --global-header-background-rgb: var(--mmts-header-bg-rgb) !important;
+  --global-header-text: var(--mmts-header-text) !important;
+  --global-header-text-rgb: var(--mmts-header-text-rgb) !important;
+
+  --button-bg: var(--mmts-button-bg) !important;
+  --button-bg-rgb: var(--mmts-button-bg-rgb) !important;
+  --button-bg-08: rgba(var(--mmts-button-bg-rgb), 0.08) !important;
+  --button-bg-8: rgba(var(--mmts-button-bg-rgb), 0.08) !important;
+  --button-bg-hover: var(--mmts-button-hover) !important;
+  --button-color: var(--mmts-button-text) !important;
+  --button-color-rgb: var(--mmts-button-text-rgb) !important;
+  --button-fg: var(--mmts-button-text) !important;
+
+  --link-color: var(--mmts-link) !important;
+  --link-color-rgb: var(--mmts-link-rgb) !important;
+  --mention-bg: var(--mmts-unread-bg) !important;
+  --mention-bg-rgb: var(--mmts-unread-bg-rgb) !important;
+  --mention-color: var(--mmts-unread-text) !important;
+  --mention-color-rgb: var(--mmts-unread-text-rgb) !important;
+  --mention-highlight-bg: var(--mmts-mention-hl-bg) !important;
+  --mention-highlight-link: var(--mmts-link) !important;
+  --new-message-separator: var(--mmts-new-msg) !important;
+  --new-message-separator-rgb: var(--mmts-new-msg-rgb) !important;
+
+  --online-indicator: var(--mmts-online) !important;
+  --away-indicator: var(--mmts-away) !important;
+  --dnd-indicator: var(--mmts-dnd) !important;
+  --error-text: var(--mmts-error) !important;
+  --error-text-color: var(--mmts-error) !important;
+
+  --sys-center-channel-bg: var(--mmts-canvas) !important;
+  --sys-center-channel-bg-rgb: var(--mmts-canvas-rgb) !important;
+  --sys-center-channel-color: var(--mmts-text) !important;
+  --sys-center-channel-color-rgb: var(--mmts-text-rgb) !important;
+  --sys-center-channel-text: var(--mmts-text) !important;
+  --sys-sidebar-bg: var(--mmts-sidebar) !important;
+  --sys-sidebar-bg-rgb: var(--mmts-sidebar-rgb) !important;
+  --sys-sidebar-text: var(--mmts-sidebar-text) !important;
+  --sys-sidebar-text-rgb: var(--mmts-sidebar-text-rgb) !important;
+  --sys-sidebar-text-60: rgba(var(--mmts-sidebar-text-rgb), 0.72) !important;
+  --sys-sidebar-text-80: rgba(var(--mmts-sidebar-text-rgb), 0.85) !important;
+  --sys-sidebar-unread-text: var(--mmts-sidebar-unread) !important;
+  --sys-sidebar-text-active-border: var(--mmts-sidebar-active-border) !important;
+  --sys-sidebar-text-active-color: var(--mmts-sidebar-active-text) !important;
+  --sys-button-bg: var(--mmts-button-bg) !important;
+  --sys-button-color: var(--mmts-button-text) !important;
+  --sys-link-color: var(--mmts-link) !important;
+  --sys-mention-bg: var(--mmts-unread-bg) !important;
+  --sys-mention-color: var(--mmts-unread-text) !important;
+  --sys-new-message-separator: var(--mmts-new-msg) !important;
+}
+
+/* Explicit opaque background on #app-content keeps ir.quera.mattermost-chat-ui polarity in sync */
+html[data-mm-theme] body,
+html[data-mm-theme] #root,
+html[data-mm-theme] #app-content,
+html[data-mm-theme] .inner-wrap,
+html[data-mm-theme] .channel__wrap,
+html[data-mm-theme] #channel_view,
+html[data-mm-theme] .channel-view {
+  background-color: var(--mmts-canvas) !important;
+  color: var(--mmts-text) !important;
+  font-family: VazirmatnNL, "Open Sans", system-ui, -apple-system, sans-serif;
+}
+
+html[data-mm-theme] h1,
+html[data-mm-theme] h2,
+html[data-mm-theme] h3 {
+  font-family: VazirmatnNL, Metropolis, "Open Sans", system-ui, sans-serif;
+}
+
+html[data-mm-theme] ::selection {
+  background: var(--mmts-selection-bg);
+  color: var(--mmts-selection-text);
+}
+
+html[data-mm-theme] :focus-visible {
+  outline: 2px solid var(--mmts-focus-ring) !important;
+  outline-offset: 2px;
+}
+
+/* Global Header */
+html[data-mm-theme] #global-header,
+html[data-mm-theme] .global-header {
+  background: var(--mmts-header-bg) !important;
+  color: var(--mmts-header-text) !important;
+  border-bottom: 1px solid var(--mmts-header-border) !important;
+}
+
+html[data-mm-theme] #global-header a,
+html[data-mm-theme] #global-header button,
+html[data-mm-theme] #global-header .header-icon {
+  color: var(--mmts-header-text);
+}
+
+html[data-mm-theme] #global-header .search-bar__container,
+html[data-mm-theme] #global-header input[type="search"],
+html[data-mm-theme] #global-header input[type="text"] {
+  background: var(--mmts-header-input-bg) !important;
+  color: var(--mmts-header-text) !important;
+  border: 1px solid var(--mmts-header-input-border) !important;
+}
+
+/* Team Sidebar */
+html[data-mm-theme] .team-sidebar {
+  background: var(--mmts-team-bg) !important;
+  border-inline-end: 1px solid var(--mmts-sidebar-divider) !important;
+}
+
+html[data-mm-theme] .team-sidebar .team-btn__initials,
+html[data-mm-theme] .team-sidebar .team-container .team-btn {
+  background: var(--mmts-team-tile-bg) !important;
+  color: var(--mmts-sidebar-text) !important;
+  border: 1px solid var(--mmts-sidebar-divider) !important;
+}
+
+html[data-mm-theme] .team-sidebar .active .team-btn,
+html[data-mm-theme] .team-sidebar .team-container.active .team-btn {
+  border-color: var(--mmts-sidebar-active-border) !important;
+  box-shadow: 0 0 0 2px var(--mmts-sidebar-active-border) !important;
+}
+
+/* Left Channel Sidebar */
+html[data-mm-theme] #SidebarContainer,
+html[data-mm-theme] #sidebar-left,
+html[data-mm-theme] .SidebarContainer {
+  background: var(--mmts-sidebar) !important;
+  color: var(--mmts-sidebar-text) !important;
+  border-inline-end: 1px solid var(--mmts-sidebar-divider) !important;
+}
+
+html[data-mm-theme] #SidebarContainer .SidebarHeader,
+html[data-mm-theme] #SidebarContainer .team__header {
+  background: var(--mmts-sidebar-header) !important;
+  color: var(--mmts-sidebar-text) !important;
+  border-bottom: 1px solid var(--mmts-sidebar-divider) !important;
+}
+
+html[data-mm-theme] #SidebarContainer .SidebarChannelGroupHeader {
+  color: var(--mmts-sidebar-muted) !important;
+}
+
+html[data-mm-theme] #SidebarContainer .SidebarChannel a,
+html[data-mm-theme] #SidebarContainer .SidebarChannel .SidebarLink {
+  color: var(--mmts-sidebar-muted) !important;
+  border-inline-start: 3px solid transparent;
+  border-radius: 0 6px 6px 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+html[data-mm-theme] #SidebarContainer .SidebarChannel:hover a,
+html[data-mm-theme] #SidebarContainer .SidebarChannel:hover .SidebarLink {
+  background: var(--mmts-sidebar-hover) !important;
+  color: var(--mmts-sidebar-text) !important;
+}
+
+html[data-mm-theme] #SidebarContainer .SidebarChannel.active a,
+html[data-mm-theme] #SidebarContainer .SidebarChannel.active .SidebarLink {
+  background: var(--mmts-sidebar-active-bg) !important;
+  color: var(--mmts-sidebar-active-text) !important;
+  border-inline-start-color: var(--mmts-sidebar-active-border) !important;
+  font-weight: 700 !important;
+}
+
+html[data-mm-theme] #SidebarContainer .SidebarChannel.unread a,
+html[data-mm-theme] #SidebarContainer .SidebarChannel.unread .SidebarLink {
+  color: var(--mmts-sidebar-unread) !important;
+  font-weight: 700 !important;
+}
+
+html[data-mm-theme] #SidebarContainer .badge,
+html[data-mm-theme] .team-sidebar .badge,
+html[data-mm-theme] .unread-title .badge {
+  background: var(--mmts-unread-bg) !important;
+  color: var(--mmts-unread-text) !important;
+}
+
+/* Channel Header */
+html[data-mm-theme] #channel-header,
+html[data-mm-theme] .channel-header {
+  background: var(--mmts-channel-header-bg) !important;
+  color: var(--mmts-text) !important;
+  border-bottom: 1px solid var(--mmts-border-soft) !important;
+  position: relative;
+}
+
+html[data-mm-theme] #channel-header .heading,
+html[data-mm-theme] .channel-header .heading,
+html[data-mm-theme] .channel-header__title {
+  color: var(--mmts-text) !important;
+}
+
+html[data-mm-theme] .channel-header__description,
+html[data-mm-theme] .channel-header__links,
+html[data-mm-theme] .channel-header__info {
+  color: var(--mmts-text-muted) !important;
+}
+
+/* Center Channel Stream & Quera Chat UI Override (both polarities from ms 0).
+   Strictly excludes com.vahedi.agent-fx cards via :not([data-abg-fx="1"]). */
+html[data-mm-theme] #post-list,
+html[data-mm-theme] .post-list__content,
+html[data-mm-theme] .post-list-holder-by-time {
+  background-color: transparent !important;
+}
+
+html[data-mm-theme] body .post:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme] body.mm-chat-ui--light-theme .post:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme] body.mm-chat-ui--dark-theme .post:not(.post--system):not([data-abg-fx="1"]) .post__body {
+  background: var(--mmts-bubble-other) !important;
+  color: var(--mmts-text) !important;
+  border: 1px solid var(--mmts-bubble-other-border) !important;
+  border-radius: 8px;
+}
+
+html[data-mm-theme] body .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme] body.mm-chat-ui--light-theme .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body,
+html[data-mm-theme] body.mm-chat-ui--dark-theme .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body {
+  background: var(--mmts-bubble-self) !important;
+  color: var(--mmts-text-self) !important;
+  border: 1px solid var(--mmts-bubble-self-border) !important;
+}
+
+html[data-mm-theme] body .post:not(.post--system):not([data-abg-fx="1"]) .post__body a,
+html[data-mm-theme] body.mm-chat-ui--dark-theme .post:not(.post--system):not([data-abg-fx="1"]) .post__body a,
+html[data-mm-theme] body.mm-chat-ui--light-theme .post:not(.post--system):not([data-abg-fx="1"]) .post__body a {
+  color: var(--mmts-link) !important;
+}
+
+html[data-mm-theme] body .post.current--user:not(.post--system):not([data-abg-fx="1"]) .post__body a {
+  color: var(--mmts-link-self) !important;
+}
+
+html[data-mm-theme] .post .post__header .user-name {
+  color: var(--mmts-text) !important;
+}
+
+html[data-mm-theme] .post .post__header .post__time {
+  color: var(--mmts-text-muted) !important;
+}
+
+html[data-mm-theme] .post-message__text {
+  color: inherit;
+  unicode-bidi: plaintext;
+}
+
+html[data-mm-theme] .post-message__text code {
+  background: var(--mmts-code-bg) !important;
+  color: var(--mmts-code-text) !important;
+  border: 1px solid var(--mmts-border-soft);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+html[data-mm-theme] .post-message__text pre {
+  background: var(--mmts-pre-bg) !important;
+  color: var(--mmts-pre-text) !important;
+  border: 1px solid var(--mmts-border-soft) !important;
+  border-radius: 6px;
+}
+
+html[data-mm-theme] .post-message__text pre code {
+  background: transparent !important;
+  color: inherit !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-mm-theme] .post-message__text blockquote {
+  border-inline-start: 3px solid var(--mmts-accent) !important;
+  color: var(--mmts-text-muted) !important;
+  background: var(--mmts-quote-bg);
+  padding: 4px 10px;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Date & New Messages Separators */
+html[data-mm-theme] .date-separator .separator__hr,
+html[data-mm-theme] .NotificationSeparator .separator__hr {
+  border-color: var(--mmts-border-soft) !important;
+}
+
+html[data-mm-theme] .date-separator .separator__text {
+  background: var(--mmts-pill-bg) !important;
+  color: var(--mmts-pill-text) !important;
+  border: 1px solid var(--mmts-border-soft) !important;
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+
+html[data-mm-theme] .NotificationSeparator .separator__text {
+  background: var(--mmts-canvas) !important;
+  color: var(--mmts-new-msg) !important;
+  font-weight: 700;
+}
+
+/* Reactions, ThreadFooter & Hover Post Menu */
+html[data-mm-theme] .Reaction,
+html[data-mm-theme] .reaction-chip {
+  background: var(--mmts-reaction-bg) !important;
+  color: var(--mmts-text) !important;
+  border: 1px solid var(--mmts-border-soft) !important;
+}
+
+html[data-mm-theme] .Reaction:hover,
+html[data-mm-theme] .Reaction--reacted {
+  border-color: var(--mmts-accent) !important;
+  background: var(--mmts-reaction-active-bg) !important;
+}
+
+html[data-mm-theme] .ThreadFooter {
+  color: var(--mmts-text-muted) !important;
+}
+
+html[data-mm-theme] .ThreadFooter .ThreadFooter__follow-btn,
+html[data-mm-theme] .ThreadFooter .btn-link {
+  color: var(--mmts-link) !important;
+}
+
+html[data-mm-theme] .post-menu {
+  background: var(--mmts-surface-raised) !important;
+  border: 1px solid var(--mmts-border-strong) !important;
+  box-shadow: var(--mmts-elevation-menu);
+}
+
+html[data-mm-theme] .post-menu__item {
+  color: var(--mmts-text) !important;
+}
+
+/* Composer */
+html[data-mm-theme] #create_post,
+html[data-mm-theme] .post-create__container {
+  background: var(--mmts-canvas) !important;
+}
+
+html[data-mm-theme] .AdvancedTextEditor,
+html[data-mm-theme] .AdvancedTextEditor__body {
+  background: var(--mmts-composer-bg) !important;
+  border: 1px solid var(--mmts-input-border) !important;
+  border-radius: 8px;
+}
+
+html[data-mm-theme] .AdvancedTextEditor:focus-within {
+  border-color: var(--mmts-focus-ring) !important;
+  box-shadow: 0 0 0 1px var(--mmts-focus-ring);
+}
+
+html[data-mm-theme] #post_textbox,
+html[data-mm-theme] .AdvancedTextEditor .custom-textarea {
+  background: transparent !important;
+  color: var(--mmts-text) !important;
+}
+
+html[data-mm-theme] #post_textbox::placeholder,
+html[data-mm-theme] .AdvancedTextEditor .custom-textarea::placeholder {
+  color: var(--mmts-text-muted) !important;
+}
+
+html[data-mm-theme] .AdvancedTextEditor__send-btn,
+html[data-mm-theme] .btn-primary,
+html[data-mm-theme] button.btn.btn-primary {
+  background: var(--mmts-button-bg) !important;
+  color: var(--mmts-button-text) !important;
+  border-color: transparent !important;
+}
+
+html[data-mm-theme] .AdvancedTextEditor__send-btn:hover,
+html[data-mm-theme] .btn-primary:hover {
+  background: var(--mmts-button-hover) !important;
+}
+
+/* RHS Thread / Search Sidebar */
+html[data-mm-theme] #sidebar-right,
+html[data-mm-theme] .sidebar--right,
+html[data-mm-theme] .post-right__container.ThreadViewer {
+  background: var(--mmts-rhs-bg) !important;
+  color: var(--mmts-text) !important;
+  border-inline-start: 1px solid var(--mmts-border-soft) !important;
+}
+
+html[data-mm-theme] .sidebar--right__header {
+  background: var(--mmts-channel-header-bg) !important;
+  color: var(--mmts-text) !important;
+  border-bottom: 1px solid var(--mmts-border-soft) !important;
+}
+
+/* Modals, Settings Modal, Dropdowns, Popovers, Emoji Picker */
+html[data-mm-theme] .modal-content,
+html[data-mm-theme] .SettingsModal .modal-content,
+html[data-mm-theme] .GenericModal .modal-content {
+  background: var(--mmts-surface-raised) !important;
+  color: var(--mmts-text) !important;
+  border: 1px solid var(--mmts-border-strong) !important;
+  box-shadow: var(--mmts-elevation-modal);
+}
+
+html[data-mm-theme] .modal-header,
+html[data-mm-theme] .modal-footer,
+html[data-mm-theme] .SettingsModal .settings-table .settings-links {
+  border-color: var(--mmts-border-soft) !important;
+}
+
+html[data-mm-theme] .SettingsModal .nav-pills > li.active > button,
+html[data-mm-theme] .SettingsModal .nav-pills > li.active > a {
+  background: var(--mmts-sidebar-active-bg) !important;
+  color: var(--mmts-sidebar-active-text) !important;
+  border-inline-start: 3px solid var(--mmts-accent);
+}
+
+html[data-mm-theme] .dropdown-menu,
+html[data-mm-theme] .emoji-picker,
+html[data-mm-theme] .suggestion-list__content {
+  background: var(--mmts-surface-raised) !important;
+  color: var(--mmts-text) !important;
+  border: 1px solid var(--mmts-border-strong) !important;
+  box-shadow: var(--mmts-elevation-menu);
+}
+
+html[data-mm-theme] .dropdown-menu > li > a,
+html[data-mm-theme] .dropdown-menu > li > button {
+  color: var(--mmts-text) !important;
+}
+
+html[data-mm-theme] .dropdown-menu > li > a:hover,
+html[data-mm-theme] .dropdown-menu > li > button:hover {
+  background: var(--mmts-reaction-bg) !important;
+}
+
+/* Harmonized coexistence with com.vahedi.agent-fx Quick-Insert Composer Bar */
+html[data-mm-theme-polarity="dark"] .abg-composer-bar:not([data-abg-collapsed="1"]) {
+  background: var(--mmts-surface-raised) !important;
+  border: 1px solid var(--mmts-border-strong) !important;
+}
+
+html[data-mm-theme-polarity="light"] .abg-composer-bar:not([data-abg-collapsed="1"]) {
+  background: var(--mmts-bubble-other) !important;
+  border: 1px solid var(--mmts-border-strong) !important;
+}
+
+/* Custom Scrollbars */
+html[data-mm-theme] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html[data-mm-theme] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html[data-mm-theme] ::-webkit-scrollbar-thumb {
+  background: var(--mmts-scrollbar);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html[data-mm-theme] ::-webkit-scrollbar-thumb:hover {
+  background: var(--mmts-accent);
+  background-clip: padding-box;
+}

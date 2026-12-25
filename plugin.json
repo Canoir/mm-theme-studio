@@ -1,0 +1,10 @@
+{
+  "id": "com.vahedi.theme-studio",
+  "name": "Mattermost Theme Studio",
+  "description": "Opt-in full Mattermost themes (Chess Obsidian/Ivory with DGT Clock and Tactics Studio, Christmas Midnight Pine/Frosted Chalet with Winter Hearth and Snow Studio). Default leaves Mattermost 100% unchanged.",
+  "version": "1.0.0",
+  "min_server_version": "10.0.0",
+  "webapp": {
+    "bundle_path": "webapp/dist/main.js"
+  }
+}

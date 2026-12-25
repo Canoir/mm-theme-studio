@@ -1,0 +1,269 @@
+/* com.vahedi.theme-studio: Christmas Midnight Pine (Dark) & Frosted Chalet (Light) */
+
+html[data-mm-theme="christmas-dark"] {
+  color-scheme: dark;
+  --mmts-canvas: #0f181a;
+  --mmts-canvas-rgb: 15, 24, 26;
+  --mmts-rhs-bg: #121d20;
+  --mmts-surface-raised: #17272a;
+  --mmts-composer-bg: #142023;
+  --mmts-channel-header-bg: #122120;
+
+  --mmts-team-bg: #081713;
+  --mmts-team-bg-rgb: 8, 23, 19;
+  --mmts-team-tile-bg: #14332a;
+  --mmts-sidebar: #0d211b;
+  --mmts-sidebar-rgb: 13, 33, 27;
+  --mmts-sidebar-header: #112b23;
+  --mmts-sidebar-header-rgb: 17, 43, 35;
+  --mmts-sidebar-text: #ecf3ee;
+  --mmts-sidebar-text-rgb: 236, 243, 238;
+  --mmts-sidebar-muted: #a4bfb3;
+  --mmts-sidebar-hover: rgba(226, 178, 82, 0.14);
+  --mmts-sidebar-hover-rgb: 226, 178, 82;
+  --mmts-sidebar-active-bg: rgba(226, 178, 82, 0.18);
+  --mmts-sidebar-active-border: #e2b252;
+  --mmts-sidebar-active-border-rgb: 226, 178, 82;
+  --mmts-sidebar-active-text: #fff8e8;
+  --mmts-sidebar-active-text-rgb: 255, 248, 232;
+  --mmts-sidebar-unread: #f7e3b7;
+  --mmts-sidebar-unread-rgb: 247, 227, 183;
+  --mmts-sidebar-divider: rgba(226, 178, 82, 0.16);
+
+  --mmts-header-bg: #0b1c17;
+  --mmts-header-bg-rgb: 11, 28, 23;
+  --mmts-header-text: #eff5f1;
+  --mmts-header-text-rgb: 239, 245, 241;
+  --mmts-header-border: rgba(226, 178, 82, 0.28);
+  --mmts-header-input-bg: #163029;
+  --mmts-header-input-border: rgba(226, 178, 82, 0.34);
+
+  --mmts-bubble-other: #172427;
+  --mmts-bubble-other-border: rgba(238, 243, 240, 0.1);
+  --mmts-bubble-self: #183329;
+  --mmts-bubble-self-border: rgba(226, 178, 82, 0.25);
+
+  --mmts-text: #eef3f0;
+  --mmts-text-rgb: 238, 243, 240;
+  --mmts-text-self: #f1f7f3;
+  --mmts-text-muted: #a8bbb8;
+
+  --mmts-accent: #e2b252;
+  --mmts-link: #f0c36a;
+  --mmts-link-rgb: 240, 195, 106;
+  --mmts-link-self: #f4ce7e;
+  --mmts-button-bg: #e2b252;
+  --mmts-button-bg-rgb: 226, 178, 82;
+  --mmts-button-hover: #ecc470;
+  --mmts-button-text: #181209;
+  --mmts-button-text-rgb: 24, 18, 9;
+  --mmts-unread-bg: #b8293d;
+  --mmts-unread-bg-rgb: 184, 41, 61;
+  --mmts-unread-text: #ffffff;
+  --mmts-unread-text-rgb: 255, 255, 255;
+  --mmts-mention-hl-bg: rgba(184, 41, 61, 0.2);
+  --mmts-new-msg: #f0c36a;
+  --mmts-new-msg-rgb: 240, 195, 106;
+
+  --mmts-online: #3eb584;
+  --mmts-away: #e2b252;
+  --mmts-dnd: #d94a5e;
+  --mmts-error: #f07d8c;
+
+  --mmts-focus-ring: #f0c36a;
+  --mmts-input-border: #5f7a77;
+  --mmts-border-soft: rgba(238, 243, 240, 0.12);
+  --mmts-border-strong: rgba(226, 178, 82, 0.34);
+  --mmts-code-bg: #1e2f33;
+  --mmts-code-text: #f6e0b0;
+  --mmts-pre-bg: #091012;
+  --mmts-pre-text: #eef3f0;
+  --mmts-quote-bg: rgba(226, 178, 82, 0.07);
+  --mmts-pill-bg: #162825;
+  --mmts-pill-text: #f0c36a;
+  --mmts-reaction-bg: #1b2d30;
+  --mmts-reaction-active-bg: rgba(184, 41, 61, 0.25);
+  --mmts-selection-bg: rgba(226, 178, 82, 0.3);
+  --mmts-selection-text: #ffffff;
+  --mmts-scrollbar: rgba(168, 187, 184, 0.32);
+  --mmts-elevation-menu: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --mmts-elevation-modal: 0 18px 48px rgba(0, 0, 0, 0.62);
+
+  --mmts-dock-bg: #102a22;
+  --mmts-dock-border: rgba(226, 178, 82, 0.56);
+  --mmts-dock-text: #f2f7f4;
+  --mmts-dock-icon: #f0c36a;
+}
+
+html[data-mm-theme="christmas-light"] {
+  color-scheme: light;
+  --mmts-canvas: #f5f8f6;
+  --mmts-canvas-rgb: 245, 248, 246;
+  --mmts-rhs-bg: #edf3f0;
+  --mmts-surface-raised: #ffffff;
+  --mmts-composer-bg: #ffffff;
+  --mmts-channel-header-bg: #f0f5f2;
+
+  --mmts-team-bg: #0c241c;
+  --mmts-team-bg-rgb: 12, 36, 28;
+  --mmts-team-tile-bg: #194235;
+  --mmts-sidebar: #123228;
+  --mmts-sidebar-rgb: 18, 50, 40;
+  --mmts-sidebar-header: #173e32;
+  --mmts-sidebar-header-rgb: 23, 62, 50;
+  --mmts-sidebar-text: #f2f7f4;
+  --mmts-sidebar-text-rgb: 242, 247, 244;
+  --mmts-sidebar-muted: #b2cec3;
+  --mmts-sidebar-hover: rgba(226, 178, 82, 0.16);
+  --mmts-sidebar-hover-rgb: 226, 178, 82;
+  --mmts-sidebar-active-bg: rgba(226, 178, 82, 0.24);
+  --mmts-sidebar-active-border: #e2b252;
+  --mmts-sidebar-active-border-rgb: 226, 178, 82;
+  --mmts-sidebar-active-text: #fff9ec;
+  --mmts-sidebar-active-text-rgb: 255, 249, 236;
+  --mmts-sidebar-unread: #fae6b8;
+  --mmts-sidebar-unread-rgb: 250, 230, 184;
+  --mmts-sidebar-divider: rgba(226, 178, 82, 0.22);
+
+  --mmts-header-bg: #0f2b22;
+  --mmts-header-bg-rgb: 15, 43, 34;
+  --mmts-header-text: #f2f7f4;
+  --mmts-header-text-rgb: 242, 247, 244;
+  --mmts-header-border: rgba(226, 178, 82, 0.35);
+  --mmts-header-input-bg: #1b4437;
+  --mmts-header-input-border: rgba(226, 178, 82, 0.38);
+
+  --mmts-bubble-other: #ebf1ee;
+  --mmts-bubble-other-border: rgba(22, 56, 44, 0.16);
+  --mmts-bubble-self: #dcece5;
+  --mmts-bubble-self-border: rgba(23, 92, 70, 0.24);
+
+  --mmts-text: #162420;
+  --mmts-text-rgb: 22, 36, 32;
+  --mmts-text-self: #12261f;
+  --mmts-text-muted: #485e57;
+
+  --mmts-accent: #a92237;
+  --mmts-link: #a61f34;
+  --mmts-link-rgb: 166, 31, 52;
+  --mmts-link-self: #155742;
+  --mmts-button-bg: #a92237;
+  --mmts-button-bg-rgb: 169, 34, 55;
+  --mmts-button-hover: #8d1a2c;
+  --mmts-button-text: #ffffff;
+  --mmts-button-text-rgb: 255, 255, 255;
+  --mmts-unread-bg: #e2b252;
+  --mmts-unread-bg-rgb: 226, 178, 82;
+  --mmts-unread-text: #1c1407;
+  --mmts-unread-text-rgb: 28, 20, 7;
+  --mmts-mention-hl-bg: rgba(226, 178, 82, 0.26);
+  --mmts-new-msg: #a61f34;
+  --mmts-new-msg-rgb: 166, 31, 52;
+
+  --mmts-online: #156d4c;
+  --mmts-away: #9a6510;
+  --mmts-dnd: #a92237;
+  --mmts-error: #a61f34;
+
+  --mmts-focus-ring: #175c46;
+  --mmts-input-border: #647b73;
+  --mmts-border-soft: rgba(22, 56, 44, 0.16);
+  --mmts-border-strong: rgba(22, 56, 44, 0.28);
+  --mmts-code-bg: #e3ebe7;
+  --mmts-code-text: #142c24;
+  --mmts-pre-bg: #11241e;
+  --mmts-pre-text: #edf4f0;
+  --mmts-quote-bg: rgba(169, 34, 55, 0.05);
+  --mmts-pill-bg: #e6efe9;
+  --mmts-pill-text: #154d3b;
+  --mmts-reaction-bg: #e7eeea;
+  --mmts-reaction-active-bg: rgba(169, 34, 55, 0.12);
+  --mmts-selection-bg: rgba(23, 92, 70, 0.2);
+  --mmts-selection-text: #10201a;
+  --mmts-scrollbar: rgba(22, 56, 44, 0.28);
+  --mmts-elevation-menu: 0 8px 24px rgba(18, 50, 40, 0.16);
+  --mmts-elevation-modal: 0 18px 48px rgba(18, 50, 40, 0.24);
+
+  --mmts-dock-bg: #123228;
+  --mmts-dock-border: rgba(226, 178, 82, 0.62);
+  --mmts-dock-text: #f2f7f4;
+  --mmts-dock-icon: #f0c36a;
+}
+
+/* Optional Hearth Composer Rim controlled from Winter Studio popover */
+html[data-mm-theme-family="christmas"][data-mm-theme-hearth="on"] .AdvancedTextEditor {
+  border-top: 2px solid #e2b252 !important;
+  box-shadow: 0 -4px 18px rgba(226, 178, 82, 0.22);
+}
+
+/* Subtle pine-frost surface tint on header */
+html[data-mm-theme-family="christmas"] #channel-header::after,
+html[data-mm-theme-family="christmas"] .channel-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #e2b252 35%, #b8293d 65%, transparent);
+  opacity: 0.45;
+}
+
+/* Fixed SVG Pine & Holly Garland nested over top header edge (pointer-events: none) */
+#mmts-xmas-garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 25;
+}
+
+#mmts-xmas-garland[hidden] {
+  display: none;
+}
+
+.mmts-garland-tile {
+  flex: 0 0 180px;
+  height: 22px;
+}
+
+/* Glow strictly capped to header fairy lights (purpose: festive garland motif) */
+#mmts-xmas-garland[data-garland-mode="twinkle"] .mmts-garland-bulb {
+  filter: drop-shadow(0 0 4px rgba(248, 210, 122, 0.85));
+  animation: mmts-fairy-twinkle 2.8s ease-in-out infinite alternate;
+}
+
+#mmts-xmas-garland[data-garland-mode="twinkle"] .mmts-garland-bulb--b {
+  animation-delay: 0.7s;
+  animation-duration: 3.3s;
+}
+
+#mmts-xmas-garland[data-garland-mode="twinkle"] .mmts-garland-bulb--c {
+  animation-delay: 1.4s;
+  animation-duration: 2.6s;
+}
+
+#mmts-xmas-garland[data-garland-mode="twinkle"] .mmts-garland-bulb--d {
+  animation-delay: 2.0s;
+  animation-duration: 3.6s;
+}
+
+@keyframes mmts-fairy-twinkle {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+/* Fixed full-viewport GPU Snowfall Canvas (below modals/dropdowns) */
+#mmts-xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 25;
+}

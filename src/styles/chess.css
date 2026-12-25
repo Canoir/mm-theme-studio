@@ -1,0 +1,248 @@
+/* com.vahedi.theme-studio: Chess Obsidian (Dark) & Chess Ivory Salon (Light) */
+
+html[data-mm-theme="chess-dark"] {
+  color-scheme: dark;
+  --mmts-canvas: #121316;
+  --mmts-canvas-rgb: 18, 19, 22;
+  --mmts-rhs-bg: #15171b;
+  --mmts-surface-raised: #1e2026;
+  --mmts-composer-bg: #181a1f;
+  --mmts-channel-header-bg: #16181d;
+
+  --mmts-team-bg: #120e0c;
+  --mmts-team-bg-rgb: 18, 14, 12;
+  --mmts-team-tile-bg: #231c17;
+  --mmts-sidebar: #191411;
+  --mmts-sidebar-rgb: 25, 20, 17;
+  --mmts-sidebar-header: #1f1915;
+  --mmts-sidebar-header-rgb: 31, 25, 21;
+  --mmts-sidebar-text: #e9e0d0;
+  --mmts-sidebar-text-rgb: 233, 224, 208;
+  --mmts-sidebar-muted: #b5a693;
+  --mmts-sidebar-hover: rgba(217, 169, 78, 0.14);
+  --mmts-sidebar-hover-rgb: 217, 169, 78;
+  --mmts-sidebar-active-bg: rgba(217, 169, 78, 0.2);
+  --mmts-sidebar-active-border: #d9a94e;
+  --mmts-sidebar-active-border-rgb: 217, 169, 78;
+  --mmts-sidebar-active-text: #faf3e4;
+  --mmts-sidebar-active-text-rgb: 250, 243, 228;
+  --mmts-sidebar-unread: #f3dca8;
+  --mmts-sidebar-unread-rgb: 243, 220, 168;
+  --mmts-sidebar-divider: rgba(217, 169, 78, 0.16);
+
+  --mmts-header-bg: #14110f;
+  --mmts-header-bg-rgb: 20, 17, 15;
+  --mmts-header-text: #efe7d8;
+  --mmts-header-text-rgb: 239, 231, 216;
+  --mmts-header-border: rgba(217, 169, 78, 0.24);
+  --mmts-header-input-bg: #221d18;
+  --mmts-header-input-border: rgba(217, 169, 78, 0.34);
+
+  --mmts-bubble-other: #1d1f24;
+  --mmts-bubble-other-border: rgba(237, 230, 216, 0.11);
+  --mmts-bubble-self: #1a3027;
+  --mmts-bubble-self-border: rgba(217, 169, 78, 0.28);
+
+  --mmts-text: #ede6d8;
+  --mmts-text-rgb: 237, 230, 216;
+  --mmts-text-self: #f2efe8;
+  --mmts-text-muted: #b5ac9b;
+
+  --mmts-accent: #d9a94e;
+  --mmts-link: #e5b963;
+  --mmts-link-rgb: 229, 185, 99;
+  --mmts-link-self: #f0ca7a;
+  --mmts-button-bg: #d9a94e;
+  --mmts-button-bg-rgb: 217, 169, 78;
+  --mmts-button-hover: #e5bb6a;
+  --mmts-button-text: #16120b;
+  --mmts-button-text-rgb: 22, 18, 11;
+  --mmts-unread-bg: #e0b35a;
+  --mmts-unread-bg-rgb: 224, 179, 90;
+  --mmts-unread-text: #16120b;
+  --mmts-unread-text-rgb: 22, 18, 11;
+  --mmts-mention-hl-bg: rgba(217, 169, 78, 0.18);
+  --mmts-new-msg: #e5b963;
+  --mmts-new-msg-rgb: 229, 185, 99;
+
+  --mmts-online: #3da374;
+  --mmts-away: #e0b35a;
+  --mmts-dnd: #d15b56;
+  --mmts-error: #eb7a75;
+
+  --mmts-focus-ring: #e5b963;
+  --mmts-input-border: #7a7060;
+  --mmts-border-soft: rgba(237, 230, 216, 0.12);
+  --mmts-border-strong: rgba(217, 169, 78, 0.34);
+  --mmts-code-bg: #262930;
+  --mmts-code-text: #f3dfb3;
+  --mmts-pre-bg: #0c0d10;
+  --mmts-pre-text: #ede6d8;
+  --mmts-quote-bg: rgba(217, 169, 78, 0.06);
+  --mmts-pill-bg: #1e2026;
+  --mmts-pill-text: #e5b963;
+  --mmts-reaction-bg: #23262d;
+  --mmts-reaction-active-bg: rgba(217, 169, 78, 0.2);
+  --mmts-selection-bg: rgba(217, 169, 78, 0.32);
+  --mmts-selection-text: #faf6ee;
+  --mmts-scrollbar: rgba(217, 169, 78, 0.32);
+  --mmts-elevation-menu: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --mmts-elevation-modal: 0 18px 48px rgba(0, 0, 0, 0.6);
+
+  /* Widget board tokens */
+  --mmts-sq-light: #e7d7b8;
+  --mmts-sq-dark: #7d5b3e;
+  --mmts-sq-coord-light: #5c4129;
+  --mmts-sq-coord-dark: #f0e2c6;
+  --mmts-dock-bg: #1f1915;
+  --mmts-dock-border: rgba(217, 169, 78, 0.52);
+  --mmts-dock-text: #f3e8d2;
+  --mmts-dock-icon: #e5b963;
+}
+
+html[data-mm-theme="chess-light"] {
+  color-scheme: light;
+  --mmts-canvas: #f7f2e7;
+  --mmts-canvas-rgb: 247, 242, 231;
+  --mmts-rhs-bg: #f1eadb;
+  --mmts-surface-raised: #fbf8f1;
+  --mmts-composer-bg: #faf7f0;
+  --mmts-channel-header-bg: #f3ede0;
+
+  --mmts-team-bg: #1b140f;
+  --mmts-team-bg-rgb: 27, 20, 15;
+  --mmts-team-tile-bg: #2f231b;
+  --mmts-sidebar: #241b15;
+  --mmts-sidebar-rgb: 36, 27, 21;
+  --mmts-sidebar-header: #2d221b;
+  --mmts-sidebar-header-rgb: 45, 34, 27;
+  --mmts-sidebar-text: #f4ece0;
+  --mmts-sidebar-text-rgb: 244, 236, 224;
+  --mmts-sidebar-muted: #c4b49f;
+  --mmts-sidebar-hover: rgba(217, 169, 78, 0.16);
+  --mmts-sidebar-hover-rgb: 217, 169, 78;
+  --mmts-sidebar-active-bg: rgba(217, 169, 78, 0.24);
+  --mmts-sidebar-active-border: #d9a94e;
+  --mmts-sidebar-active-border-rgb: 217, 169, 78;
+  --mmts-sidebar-active-text: #fff9ee;
+  --mmts-sidebar-active-text-rgb: 255, 249, 238;
+  --mmts-sidebar-unread: #fae6b8;
+  --mmts-sidebar-unread-rgb: 250, 230, 184;
+  --mmts-sidebar-divider: rgba(217, 169, 78, 0.22);
+
+  --mmts-header-bg: #1f1712;
+  --mmts-header-bg-rgb: 31, 23, 18;
+  --mmts-header-text: #f4ece0;
+  --mmts-header-text-rgb: 244, 236, 224;
+  --mmts-header-border: rgba(217, 169, 78, 0.35);
+  --mmts-header-input-bg: #32261e;
+  --mmts-header-input-border: rgba(217, 169, 78, 0.4);
+
+  --mmts-bubble-other: #efe8da;
+  --mmts-bubble-other-border: rgba(92, 74, 52, 0.22);
+  --mmts-bubble-self: #e1ece4;
+  --mmts-bubble-self-border: rgba(31, 90, 66, 0.28);
+
+  --mmts-text: #1f1a14;
+  --mmts-text-rgb: 31, 26, 20;
+  --mmts-text-self: #17261e;
+  --mmts-text-muted: #594f42;
+
+  --mmts-accent: #1f5a42;
+  --mmts-link: #7d5410;
+  --mmts-link-rgb: 125, 84, 16;
+  --mmts-link-self: #6b470c;
+  --mmts-button-bg: #1f5a42;
+  --mmts-button-bg-rgb: 31, 90, 66;
+  --mmts-button-hover: #174633;
+  --mmts-button-text: #fbf8f1;
+  --mmts-button-text-rgb: 251, 248, 241;
+  --mmts-unread-bg: #d9a94e;
+  --mmts-unread-bg-rgb: 217, 169, 78;
+  --mmts-unread-text: #1a140b;
+  --mmts-unread-text-rgb: 26, 20, 11;
+  --mmts-mention-hl-bg: rgba(217, 169, 78, 0.28);
+  --mmts-new-msg: #7d5410;
+  --mmts-new-msg-rgb: 125, 84, 16;
+
+  --mmts-online: #1f6f4f;
+  --mmts-away: #9a6510;
+  --mmts-dnd: #a62632;
+  --mmts-error: #a11e2b;
+
+  --mmts-focus-ring: #1f5a42;
+  --mmts-input-border: #786b59;
+  --mmts-border-soft: rgba(92, 74, 52, 0.18);
+  --mmts-border-strong: rgba(92, 74, 52, 0.34);
+  --mmts-code-bg: #e7dfd0;
+  --mmts-code-text: #2a2117;
+  --mmts-pre-bg: #231b15;
+  --mmts-pre-text: #f3ecdf;
+  --mmts-quote-bg: rgba(31, 90, 66, 0.06);
+  --mmts-pill-bg: #ece4d3;
+  --mmts-pill-text: #3b3024;
+  --mmts-reaction-bg: #eae2d2;
+  --mmts-reaction-active-bg: rgba(31, 90, 66, 0.15);
+  --mmts-selection-bg: rgba(31, 90, 66, 0.22);
+  --mmts-selection-text: #15120d;
+  --mmts-scrollbar: rgba(92, 74, 52, 0.32);
+  --mmts-elevation-menu: 0 8px 24px rgba(36, 27, 21, 0.18);
+  --mmts-elevation-modal: 0 18px 48px rgba(36, 27, 21, 0.26);
+
+  /* Widget board tokens */
+  --mmts-sq-light: #efe2c6;
+  --mmts-sq-dark: #8c6340;
+  --mmts-sq-coord-light: #5c3f26;
+  --mmts-sq-coord-dark: #f7eedc;
+  --mmts-dock-bg: #241b15;
+  --mmts-dock-border: rgba(217, 169, 78, 0.65);
+  --mmts-dock-text: #f7efe0;
+  --mmts-dock-icon: #e5b963;
+}
+
+/* Chess architectural identity motif: subtle low-opacity brass-and-wood corner relief & rank hairline */
+html[data-mm-theme-family="chess"] #channel-header::after,
+html[data-mm-theme-family="chess"] .channel-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--mmts-accent) 0 18px,
+    transparent 18px 36px
+  );
+  opacity: 0.42;
+}
+
+html[data-mm-theme-family="chess"] #channel_view,
+html[data-mm-theme-family="chess"] .channel-view {
+  background-image:
+    linear-gradient(45deg, rgba(217, 169, 78, 0.022) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(217, 169, 78, 0.022) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(217, 169, 78, 0.022) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(217, 169, 78, 0.022) 75%);
+  background-size: 64px 64px;
+  background-position: 0 0, 0 32px, 32px -32px, -32px 0;
+}
+
+html[data-mm-theme-family="chess"] .date-separator .separator__text {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+html[data-mm-theme-family="chess"] .AdvancedTextEditor {
+  border-top: 2px solid var(--mmts-accent) !important;
+}
+
+/* Gentle brass shimmer on header hairline only when full motion is active */
+html[data-mm-theme-family="chess"][data-mm-theme-motion="full"] #channel-header::after {
+  animation: mmts-brass-sheen 7s ease-in-out infinite alternate;
+}
+
+@keyframes mmts-brass-sheen {
+  from { opacity: 0.3; }
+  to { opacity: 0.6; }
+}
