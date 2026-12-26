@@ -22,6 +22,18 @@ Switching back from any custom theme to `default` cleanly tears down every style
 4. `christmas-dark`: Midnight Pine & Hearth (winter-night slate, evergreen sidebar, pine self bubbles, candlelight gold and cranberry accents, snow-frosted message caps and corner filigree).
 5. `christmas-light`: Frosted Chalet Morning (snow-linen canvas, alpine spruce sidebar, frosted-pine self bubbles, holly cranberry and hearth gold accents, alpine snow-frosted message caps).
 
+## Screenshots (Synthetic Preview)
+
+All captures come from `preview/index.html` using synthetic demo data.
+
+| Chess Dark (Grandmaster Studio, Tactics 1/50) | Chess Light (Ivory Tournament Salon) |
+| --- | --- |
+| ![Chess Dark with Grandmaster Studio](docs/screenshots/chess-dark-studio.png) | ![Chess Light Ivory Tournament Salon](docs/screenshots/chess-light.png) |
+
+| Christmas Dark (Midnight Pine & Hearth) | Christmas Light (Frosted Chalet Morning) |
+| --- | --- |
+| ![Christmas Dark Midnight Pine and Hearth](docs/screenshots/christmas-dark.png) | ![Christmas Light Frosted Chalet Morning](docs/screenshots/christmas-light.png) |
+
 Each theme includes a themed extra studio:
 
 - **Chess (Grandmaster Studio):**
