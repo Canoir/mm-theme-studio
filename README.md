@@ -2,6 +2,9 @@
 
 Opt-in full Mattermost 12.x theme plugin offering handcrafted **Chess** and **Christmas** themes (each in Dark and Light variants) with a zero-impact **Default** mode.
 
+- **Live Interactive Preview (zero install):** https://canoir.github.io/mm-theme-studio/
+- **Download Release `v1.1.0` (`43.5 KB` `.tar.gz`):** https://github.com/Canoir/mm-theme-studio/releases/tag/v1.1.0
+
 ## Zero-Impact Default Guarantee
 
 Every user starts on `default` (`Default (Standard Mattermost)`). While set to `default` (or unset/invalid):
